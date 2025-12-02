@@ -27,6 +27,22 @@ describe('App (e2e)', () => {
     await app.close();
   });
 
+  it('GET /users -> 401 ', async () => {
+    await request(app.getHttpServer()).get('/users').expect(401);
+  });
+
+  it('GET /users/:id -> 401 ', async () => {
+    await request(app.getHttpServer()).get('/users/1').expect(401);
+  });
+
+  it('GET /posts/ -> 401 ', async () => {
+    await request(app.getHttpServer()).get('/posts').expect(401);
+  });
+
+  it('GET /posts/:id -> 401 ', async () => {
+    await request(app.getHttpServer()).get('/posts/1').expect(401);
+  });
+
   it('ADMIN POST /users -> 201 create (stores id for later checks)', async () => {
     const payload = { username: 'e2e-created', role: Role.User };
     const res = await request(app.getHttpServer())
@@ -76,7 +92,6 @@ describe('App (e2e)', () => {
   });
 
   it('ADMIN DELETE /users/:id -> 2xx delete', async () => {
-    // accept any 2xx to be robust against implementations returning 200/204/etc.
     await request(app.getHttpServer())
       .delete(`/users/${createdId}`)
       .set('Authorization', `Bearer ${adminToken}`)
@@ -86,7 +101,6 @@ describe('App (e2e)', () => {
       });
   });
 
-  // USER (non-admin) RBAC checks: allowed only the non-protected GET endpoints
   it('USER GET /users -> 403 (list is admin-only)', async () => {
     await request(app.getHttpServer())
       .get('/users')
