@@ -13,7 +13,7 @@ import { PostDto } from './post.dto';
 import { RoleKey } from '../role.decorator';
 import { Role } from '../role.enum';
 import { AuthGuard } from '../auth.guard';
-import { RolesGuard } from 'src/roles.guard';
+import { RolesGuard } from '../roles.guard';
 
 @Controller('posts')
 @UseGuards(AuthGuard, RolesGuard)
