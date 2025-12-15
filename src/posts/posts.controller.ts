@@ -13,9 +13,10 @@ import { PostDto } from './post.dto';
 import { RoleKey } from '../role.decorator';
 import { Role } from '../role.enum';
 import { AuthGuard } from '../auth.guard';
+import { RolesGuard } from 'src/roles.guard';
 
 @Controller('posts')
-@UseGuards(AuthGuard)
+@UseGuards(AuthGuard, RolesGuard)
 export class PostsController {
   constructor(private readonly postsService: PostsService) {}
 
